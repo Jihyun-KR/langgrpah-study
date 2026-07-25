@@ -13,7 +13,7 @@ AI 기획자/예비 창업가 관점에서 LangGraph를 공부하며 정리한 �
 
 | 순서 | 문서 | 상태 |
 |---|---|---|
-| 01 | [기본 개념 (StateGraph, Node, Edge)](./docs/01-basics.md) | 
+| 01 | [기본 개념 (StateGraph, Node, Edge)](./docs/01-basics.md) | ✅ |
 | 02 | State 관리 방식 | 예정 |
 | 03 | 조건부 분기 (Conditional Edges) | 예정 |
 | 04 | Checkpoint / Persistence | 예정 |
