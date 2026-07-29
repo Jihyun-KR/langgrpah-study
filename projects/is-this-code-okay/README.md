@@ -75,8 +75,50 @@ graph TD
 
 ## 상태
 
-🚧 개발 초기 단계 — 아키텍처 설계 완료, 구현 진행 예정
+🚧 개발 진행 중 — 보안 체커 1개 구현 및 실제 Claude API 연동 검증 완료
+
+### 실제 실행 결과 (첫 데모)
+
+아래처럼 API 키가 노출된 결제 코드를 넣었을 때, 보안 체커가 실제로 어떻게 진단하는지
+확인했습니다.
+
+**검사한 샘플 코드** (일부러 3가지 문제를 심어둔 테스트용 코드):
+```python
+STRIPE_API_KEY = "sk_live_51H8x9Y2eZvKYlo2C..."  # 코드에 그대로 노출
+
+def charge_customer(amount, customer_email):
+    response = requests.post(
+        "https://api.stripe.com/v1/charges",
+        headers={"Authorization": f"Bearer {STRIPE_API_KEY}"},
+        data={"amount": amount, "email": customer_email}
+    )
+    return response.json()
+```
+
+**보안 체커 실제 출력**:
+
+> **[문제 1] 심각도: 10/10**
+> 결제 시스템(Stripe)의 비밀 열쇠가 코드에 그대로 적혀 있어요. 이건 마치 집 열쇠를
+> 현관문에 꽂아둔 채로 외출하는 것과 같아요.
+> → 다음 행동: "개발자에게 API 키를 환경변수로 옮겨달라고 요청하고, 노출된 키는
+> Stripe 대시보드에서 즉시 재발급 받으세요."
+>
+> **[문제 2] 심각도: 9/10**
+> 누가 이 기능을 쓸 수 있는지 확인하는 절차가 없어요 (인증 없음).
+>
+> **[문제 3] 심각도: 7/10**
+> 결제 금액/이메일 값을 검증 없이 그대로 사용해요.
+
+**확인된 것**: 일부러 심어둔 3가지 문제(API 키 노출, 인증 부재, 입력값 미검증)를
+전부 정확히 잡아냈고, 전문 용어 없이 비유로 설명하는 것과 심각도별로 정렬하는 것
+모두 의도대로 동작했습니다.
 
 ## 실행 방법
 
-> 구현 완료 후 업데이트 예정
+```bash
+cd src
+pip install -r ../requirements.txt
+python security_checker.py
+```
+
+`.env` 파일에 `ANTHROPIC_API_KEY`가 설정되어 있어야 합니다.

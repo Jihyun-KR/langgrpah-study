@@ -1,0 +1,12 @@
+# LangGraph - 그래프 기반 에이전트 프레임워크 (핵심)
+langgraph>=0.2.0
+
+# LangChain - LLM 호출, 프롬프트 관리 등 LangGraph와 함께 쓰는 기반 라이브러리
+langchain>=0.3.0
+langchain-anthropic>=0.2.0   # Claude API 연동용
+
+# 환경 변수 관리 (.env 파일에 API 키 저장하고 불러오기)
+python-dotenv>=1.0.0
+
+# 구조화된 출력(JSON) 검증용 - LLM 응답을 정해진 형식으로 강제할 때 사용
+pydantic>=2.0.0
